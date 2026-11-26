@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CourierTrack - Workday tracking for couriers.">
+<title>CourierTrack — Official Website</title>
+<link rel="icon" href="logo.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #101827;
+  --card: #1b2b3d;
+  --accent: #35d6be;
+  --muted: #afbed0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f4f7fb;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  line-height: 1.65;
+}
+header {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+.brand strong {
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+.beta {
+  background: #facc15;
+  color: #101827;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.languages {
+  display: flex;
+  gap: 7px;
+}
+button {
+  background: var(--card);
+  border: 1px solid #35465b;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+button.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: bold;
+}
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 24px;
+}
+.language { display: none; }
+.language.active { display: block; }
+.hero {
+  text-align: center;
+  padding: 65px 10px 45px;
+}
+h1 {
+  font-size: clamp(32px, 6vw, 58px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.hero p {
+  max-width: 580px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 18px;
+}
+.status {
+  color: var(--accent);
+  border: 1px solid #35d6be55;
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.tile {
+  background: var(--card);
+  padding: 25px 12px;
+  border: 1px solid #35d6be22;
+  border-radius: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+.tile span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+.links {
+  display: grid;
+  gap: 12px;
+  margin: 35px 0;
+}
+.links a {
+  background: var(--card);
+  padding: 18px 22px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.legal { margin-top: 60px; }
+h2 { font-size: 28px; }
+.version {
+  color: var(--muted);
+  font-size: 13px;
+}
+article {
+  background: var(--card);
+  padding: 20px 24px;
+  margin: 14px 0;
+  border-radius: 16px;
+}
+article h3 {
+  color: var(--accent);
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+article p { margin: 0; }
+.contact {
+  text-align: center;
+  background: var(--card);
+  padding: 30px 20px;
+  border-radius: 20px;
+  margin: 60px 0 20px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  header { justify-content: center; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding-top: 30px; }
+  main { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="CourierTrack">
+    <strong>COURIERTRACK</strong>
+    <span class="beta">BETA</span>
+  </div>
+  <div class="languages">
+    <button onclick="setLanguage('en')" data-lang="en">EN</button>
+    <button onclick="setLanguage('de')" data-lang="de">DE</button>
+    <button onclick="setLanguage('hu')" data-lang="hu">HU</button>
+    <button onclick="setLanguage('ro')" data-lang="ro">RO</button>
+  </div>
+</header>
+
+
+    <main class="language" id="lang-en" lang="en">
+      <section class="hero">
+        <span class="status">iOS · Beta testing</span>
+        <h1>Your workday. Your numbers.</h1>
+        <p>Track your deliveries, working hours, income and expenses in one place.</p>
+      </section>
+
+      <div class="features">
+        <div class="tile"><span>📦</span>Deliveries</div>
+        <div class="tile"><span>📊</span>Statistics</div>
+        <div class="tile"><span>💶</span>Income &amp; expenses</div>
+        <div class="tile"><span>⛽</span>Vehicle management</div>
+      </div>
+
+      <nav class="links">
+        <a href="#privacy-en">Privacy Policy →</a>
+        <a href="#terms-en">Terms of Use →</a>
+        <a href="#contact-en">Contact &amp; Support →</a>
+      </nav>
+
+      <section id="privacy-en" class="legal">
+        <h2>Privacy Policy</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Purpose of the application</h3><p>CourierTrack helps couriers record workdays, income, expenses and vehicle usage.</p></article><article><h3>2. Stored data</h3><p>The app may store workdays, package and stop counts, working hours, financial data, refueling records, odometer readings, maintenance, vehicle details and user settings.</p></article><article><h3>3. Data storage</h3><p>The current offline beta stores app data locally. CourierTrack does not transmit this data to its own servers. Operating system backups may follow separate rules.</p></article><article><h3>4. Data deletion</h3><p>Users can delete work data or reset all app data through Settings. Uninstalling the app may result in data loss.</p></article><article><h3>5. Data security</h3><p>Users should protect their devices. Screen locks and regular backups are recommended.</p></article><article><h3>6. Privacy inquiries</h3><p>For privacy questions and requests, the developer can be contacted using the email address below.</p></article><article><h3>7. Data controller</h3><p>The data controller is Kertmegi Sándor-László, independent developer of CourierTrack. Contact is available through the email address below.</p></article><article><h3>8. Data retention</h3><p>Local work data remains on the device until deleted by the user. Tester feedback managed by the developer is generally retained for 90 days unless longer retention is necessary for legal or other demonstrable reasons.</p></article><article><h3>9. TestFlight and contact</h3><p>Through Apple TestFlight, the developer may receive tester information, diagnostics, bug reports and screenshots. Email inquiries and feedback are processed for support and bug fixing, based on legitimate interests in development and support or, where applicable, performance of a contract.</p></article><article><h3>10. Privacy rights</h3><p>Subject to applicable legal conditions, users have rights of access, rectification, erasure, restriction and data portability. Users may object to processing based on legitimate interests and lodge a complaint with the competent data protection authority.</p></article><article><h3>11. Future features</h3><p>The current beta does not use CourierTrack accounts, its own cloud storage, advertising or advertising tracking. This policy will be updated before new data processing is introduced. Acknowledgment does not constitute consent to future processing.</p></article><article><h3>12. Local data security</h3><p>Local storage does not provide additional application-level encryption. Protection also depends on device security settings.</p></article>
+        <article>
+          <h3>Website privacy</h3>
+          <p>This website is hosted by GitHub Pages. GitHub may process technical access data, including IP addresses, for hosting and security. This website does not use its own analytics, advertising trackers or cookies.</p>
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub Privacy Statement
+          </a>
+        </article>
+      </section>
+
+      <section id="terms-en" class="legal">
+        <h2>Terms of Use</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Use of the application</h3><p>CourierTrack is a work log and financial record-keeping assistance application.</p></article><article><h3>2. Beta version</h3><p>The app is under development. Bugs, malfunctions, incomplete features and data loss may occur.</p></article><article><h3>3. Accuracy of calculations</h3><p>The app may contain calculation, data processing and technical errors. Displayed income, expenses, working hours, consumption figures and statistics are for informational purposes only. Their accuracy is not guaranteed.</p></article><article><h3>4. User responsibility</h3><p>Users must verify their inputs and calculated results. The app does not replace official accounting, payroll or tax advice.</p></article><article><h3>5. Limitation of liability</h3><p>Liability for damages arising from incorrect calculations, data loss or malfunctions is limited to the extent permitted by applicable law. Mandatory statutory liability and consumer rights remain unaffected.</p></article><article><h3>6. Data backups</h3><p>Separate records and backups of important data are recommended. The app should not be used as the sole storage location for important financial records.</p></article><article><h3>7. Updates</h3><p>App features may change during development. Legal notices will be updated when necessary.</p></article><article><h3>8. Free testing</h3><p>The current beta is free to use. TestFlight builds are time-limited. Future paid services will be subject to separate terms.</p></article><article><h3>9. Mandatory liability</h3><p>Liability limitations do not apply to intentional misconduct, gross negligence, injury to life, body or health, or other liability that cannot legally be limited.</p></article>
+      </section>
+
+      <section id="contact-en" class="contact">
+        <h2>Contact &amp; Support</h2>
+        <p>Kertmegi Sándor-László</p>
+        <p>Schiefersteinstraße 16, 55606 Kellenbach, Germany</p>
+        <a href="mailto:couriertrack.support@gmail.com">couriertrack.support@gmail.com</a>
+      </section>
+    </main>
+    
+
+    <main class="language" id="lang-de" lang="de">
+      <section class="hero">
+        <span class="status">iOS · Betatest</span>
+        <h1>Dein Arbeitstag. Deine Zahlen.</h1>
+        <p>Erfasse Lieferungen, Arbeitszeiten, Einnahmen und Ausgaben an einem Ort.</p>
+      </section>
+
+      <div class="features">
+        <div class="tile"><span>📦</span>Lieferungen</div>
+        <div class="tile"><span>📊</span>Statistiken</div>
+        <div class="tile"><span>💶</span>Einnahmen &amp; Ausgaben</div>
+        <div class="tile"><span>⛽</span>Fahrzeugverwaltung</div>
+      </div>
+
+      <nav class="links">
+        <a href="#privacy-de">Datenschutzerklärung →</a>
+        <a href="#terms-de">Nutzungsbedingungen →</a>
+        <a href="#contact-de">Kontakt &amp; Support →</a>
+      </nav>
+
+      <section id="privacy-de" class="legal">
+        <h2>Datenschutzerklärung</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Zweck der Anwendung</h3><p>CourierTrack dient der Erfassung von Arbeitstagen, Einnahmen, Ausgaben und Fahrzeugnutzung von Kurierfahrern.</p></article><article><h3>2. Gespeicherte Daten</h3><p>Die App kann Arbeitstage, Paket- und Stoppzahlen, Arbeitszeiten, Finanzdaten, Tankvorgänge, Kilometerstände, Wartungen, Fahrzeugdaten und Einstellungen speichern.</p></article><article><h3>3. Datenspeicherung</h3><p>Die aktuelle Offline-Betaversion speichert App-Daten lokal. CourierTrack überträgt diese nicht an eigene Server. Betriebssystem-Backups können gesonderten Regeln unterliegen.</p></article><article><h3>4. Datenlöschung</h3><p>Arbeitsdaten oder sämtliche App-Daten können über die Einstellungen gelöscht werden. Die Deinstallation kann zu Datenverlust führen.</p></article><article><h3>5. Datensicherheit</h3><p>Nutzer sollten ihr Gerät schützen. Eine Bildschirmsperre und regelmäßige Sicherungen werden empfohlen.</p></article><article><h3>6. Datenschutzanfragen</h3><p>Bei Datenschutzfragen und Anfragen kann der Entwickler über die unten angegebene E-Mail-Adresse kontaktiert werden.</p></article><article><h3>7. Verantwortlicher</h3><p>Verantwortlicher ist Kertmegi Sándor-László, unabhängiger Entwickler von CourierTrack. Kontakt über die unten angegebene E-Mail-Adresse.</p></article><article><h3>8. Speicherdauer</h3><p>Lokale Arbeitsdaten verbleiben bis zur Löschung durch den Nutzer auf dem Gerät. Selbst verwaltetes Testerfeedback wird grundsätzlich 90 Tage gespeichert, sofern keine längere Aufbewahrung aus rechtlichen oder anderen nachweisbaren Gründen erforderlich ist.</p></article><article><h3>9. TestFlight und Kontakt</h3><p>Über Apple TestFlight können Testerdaten, Diagnoseinformationen, Fehlerberichte und Screenshots an den Entwickler gelangen. E-Mail-Anfragen und Feedback werden zur Unterstützung und Fehlerbehebung verarbeitet. Rechtsgrundlage sind berechtigte Interessen an Entwicklung und Support sowie gegebenenfalls die Vertragserfüllung.</p></article><article><h3>10. Datenschutzrechte</h3><p>Unter den geltenden Voraussetzungen bestehen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit. Gegen eine Verarbeitung aufgrund berechtigter Interessen kann Widerspruch eingelegt werden. Eine Beschwerde bei der zuständigen Datenschutzaufsichtsbehörde ist möglich.</p></article><article><h3>11. Zukünftige Funktionen</h3><p>Die aktuelle Beta verwendet keine CourierTrack-Konten, eigenen Cloud-Speicher, Werbung oder Werbetracking. Vor Einführung neuer Datenverarbeitungen wird diese Erklärung aktualisiert. Die Kenntnisnahme gilt nicht als Einwilligung in zukünftige Datenverarbeitungen.</p></article><article><h3>12. Lokale Datensicherheit</h3><p>Die lokale Speicherung bietet keine zusätzliche Verschlüsselung auf Anwendungsebene. Der Schutz hängt auch von den Sicherheitseinstellungen des Geräts ab.</p></article>
+        <article>
+          <h3>Website-Datenschutz</h3>
+          <p>Diese Website wird über GitHub Pages bereitgestellt. GitHub kann technische Zugriffsdaten einschließlich IP-Adressen für Hosting und Sicherheit verarbeiten. Diese Website verwendet keine eigenen Analysewerkzeuge, Werbetracker oder Cookies.</p>
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub Privacy Statement
+          </a>
+        </article>
+      </section>
+
+      <section id="terms-de" class="legal">
+        <h2>Nutzungsbedingungen</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Nutzung der Anwendung</h3><p>CourierTrack ist eine Anwendung zur Arbeitszeiterfassung und Unterstützung der finanziellen Aufzeichnungen.</p></article><article><h3>2. Beta-Version</h3><p>Die App befindet sich in Entwicklung. Fehler, Störungen, fehlende Funktionen und Datenverluste können auftreten.</p></article><article><h3>3. Genauigkeit der Berechnungen</h3><p>Die App kann Berechnungs-, Verarbeitungs- und technische Fehler enthalten. Einnahmen, Ausgaben, Arbeitszeiten, Verbrauchswerte und Statistiken dienen nur der Information. Ihre Richtigkeit wird nicht garantiert.</p></article><article><h3>4. Verantwortung der Nutzer</h3><p>Nutzer müssen Eingaben und Ergebnisse überprüfen. Die App ersetzt keine offizielle Buchhaltung, Lohnabrechnung oder Steuerberatung.</p></article><article><h3>5. Haftungsbeschränkung</h3><p>Die Haftung für Schäden durch fehlerhafte Berechnungen, Datenverlust oder Funktionsstörungen wird im gesetzlich zulässigen Umfang beschränkt. Zwingende gesetzliche Haftung und Verbraucherrechte bleiben unberührt.</p></article><article><h3>6. Datensicherung</h3><p>Separate Aufzeichnungen und Sicherungen wichtiger Daten werden empfohlen. Die App sollte nicht als einziger Speicherort wichtiger Finanzdaten verwendet werden.</p></article><article><h3>7. Aktualisierungen</h3><p>Funktionen können sich während der Entwicklung ändern. Rechtliche Hinweise werden bei Bedarf aktualisiert.</p></article><article><h3>8. Kostenloser Test</h3><p>Die aktuelle Beta ist kostenlos. TestFlight-Builds sind zeitlich begrenzt. Zukünftige kostenpflichtige Dienste unterliegen gesonderten Bedingungen.</p></article><article><h3>9. Zwingende Haftung</h3><p>Die Haftungsbeschränkung gilt nicht bei Vorsatz, grober Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit sowie sonstiger gesetzlich nicht beschränkbarer Haftung.</p></article>
+      </section>
+
+      <section id="contact-de" class="contact">
+        <h2>Kontakt &amp; Support</h2>
+        <p>Kertmegi Sándor-László</p>
+        <p>Schiefersteinstraße 16, 55606 Kellenbach, Germany</p>
+        <a href="mailto:couriertrack.support@gmail.com">couriertrack.support@gmail.com</a>
+      </section>
+    </main>
+    
+
+    <main class="language" id="lang-hu" lang="hu">
+      <section class="hero">
+        <span class="status">iOS · Bétatesztelés</span>
+        <h1>A munkanapod. A számaid.</h1>
+        <p>Kövesd a csomagjaidat, munkaidődet, bevételeidet és kiadásaidat egy helyen.</p>
+      </section>
+
+      <div class="features">
+        <div class="tile"><span>📦</span>Csomagok és stopok</div>
+        <div class="tile"><span>📊</span>Statisztikák</div>
+        <div class="tile"><span>💶</span>Bevételek és kiadások</div>
+        <div class="tile"><span>⛽</span>Járműkezelés</div>
+      </div>
+
+      <nav class="links">
+        <a href="#privacy-hu">Adatvédelmi tájékoztató →</a>
+        <a href="#terms-hu">Felhasználási feltételek →</a>
+        <a href="#contact-hu">Kapcsolat és támogatás →</a>
+      </nav>
+
+      <section id="privacy-hu" class="legal">
+        <h2>Adatvédelmi tájékoztató</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Az alkalmazás célja</h3><p>A CourierTrack a futárok munkanapjainak, bevételeinek, kiadásainak és járműhasználatának nyilvántartására szolgál.</p></article><article><h3>2. Tárolt adatok</h3><p>Az alkalmazás munkanapokat, csomag- és stopszámokat, munkaidőt, pénzügyi adatokat, tankolásokat, kilométeróra-állásokat, karbantartásokat, járműadatokat és felhasználói beállításokat tárolhat.</p></article><article><h3>3. Adattárolás</h3><p>A jelenlegi offline béta verzió az alkalmazás adatait helyben tárolja. A CourierTrack nem továbbítja ezeket saját szerverre. Az operációs rendszer biztonsági mentései külön szabályok szerint működhetnek.</p></article><article><h3>4. Adatok törlése</h3><p>A felhasználó a Beállítások menüben törölheti munkaadatait, vagy teljes visszaállítást végezhet. Az alkalmazás eltávolítása adatvesztéssel járhat.</p></article><article><h3>5. Adatbiztonság</h3><p>A készülék védelméről a felhasználónak is gondoskodnia kell. Javasolt a képernyőzár és a rendszeres biztonsági mentés használata.</p></article><article><h3>6. Adatvédelmi kérdések</h3><p>Adatvédelmi kérdések és kérelmek esetén az alábbi e-mail-címen lehet kapcsolatba lépni a fejlesztővel.</p></article><article><h3>7. Adatkezelő</h3><p>Az adatkezelő Kertmegi Sándor-László, a CourierTrack független fejlesztője. Kapcsolat az alábbi e-mail-címen.</p></article><article><h3>8. Adatmegőrzés</h3><p>A helyi munkaadatok a felhasználó törléséig maradnak a készüléken. A saját kezelésünkben lévő tesztelői visszajelzéseket alapértelmezetten 90 napig őrizzük meg, kivéve, ha hosszabb megőrzés jogi vagy más igazolható okból szükséges.</p></article><article><h3>9. TestFlight és kapcsolattartás</h3><p>Az Apple TestFlight szolgáltatásán keresztül tesztelői adatok, diagnosztikai információk, hibajelentések és képernyőképek juthatnak el a fejlesztőhöz. Az e-mailes megkereséseket és visszajelzéseket a támogatás és hibajavítás céljából kezeljük. Ennek jogalapja az alkalmazás fejlesztéséhez és támogatásához fűződő jogos érdek, illetve adott esetben szerződés teljesítése.</p></article><article><h3>10. Adatvédelmi jogok</h3><p>Az alkalmazandó feltételek szerint kérhető hozzáférés, helyesbítés, törlés, korlátozás és adathordozhatóság. A jogos érdeken alapuló adatkezelés ellen tiltakozni lehet. Panasz nyújtható be az illetékes adatvédelmi felügyeleti hatósághoz.</p></article><article><h3>11. Jövőbeli funkciók</h3><p>A jelenlegi béta nem használ CourierTrack-fiókot, saját felhőalapú adattárolást, reklámokat vagy reklámcélú követést. Új adatkezeléssel járó funkciók bevezetése előtt frissítjük a tájékoztatót. A jelenlegi tudomásulvétel nem jelent hozzájárulást jövőbeli adatkezeléshez.</p></article><article><h3>12. Helyi adatbiztonság</h3><p>A helyi adattárolás nem biztosít külön alkalmazásszintű titkosítást. Az adatok védelme a készülék biztonsági beállításaitól is függ.</p></article>
+        <article>
+          <h3>Weboldal adatvédelme</h3>
+          <p>A weboldal tárhelyét a GitHub Pages biztosítja. A GitHub a tárhelyszolgáltatás és a biztonság érdekében technikai hozzáférési adatokat, köztük IP-címeket kezelhet. A weboldal nem használ saját analitikai eszközöket, reklámkövetést vagy sütiket.</p>
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub Privacy Statement
+          </a>
+        </article>
+      </section>
+
+      <section id="terms-hu" class="legal">
+        <h2>Felhasználási feltételek</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Az alkalmazás használata</h3><p>A CourierTrack egy munkanapló és pénzügyi nyilvántartást segítő alkalmazás.</p></article><article><h3>2. Béta verzió</h3><p>Az alkalmazás fejlesztés alatt áll. Hibák, működési zavarok, hiányzó funkciók és adatvesztés előfordulhatnak.</p></article><article><h3>3. Számítások pontossága</h3><p>Az alkalmazás számítási, adatfeldolgozási és technikai hibákat tartalmazhat. A megjelenített bevételek, kiadások, munkaidők, fogyasztási értékek és statisztikák tájékoztató jellegűek. Pontosságuk nem garantált.</p></article><article><h3>4. Felhasználói felelősség</h3><p>A felhasználónak ellenőriznie kell a megadott adatokat és a kiszámított eredményeket. Az alkalmazás nem helyettesíti a hivatalos könyvelést, bérszámfejtést vagy adózási tanácsadást.</p></article><article><h3>5. Felelősség korlátozása</h3><p>A fejlesztő a hatályos jogszabályok által megengedett mértékben korlátozza felelősségét a hibás számításokból, adatvesztésből és működési hibákból eredő károkért. A kötelező jogszabályi felelősséget és fogyasztói jogokat ez nem érinti.</p></article><article><h3>6. Biztonsági mentés</h3><p>A fontos adatokról ajánlott külön nyilvántartást és biztonsági mentést készíteni. Az alkalmazás nem használható fontos pénzügyi adatok egyetlen példányának tárolására.</p></article><article><h3>7. Frissítések</h3><p>Az alkalmazás funkciói a fejlesztés során változhatnak. A jogi tájékoztatók szükség esetén frissülnek.</p></article><article><h3>8. Ingyenes tesztelés</h3><p>A jelenlegi béta ingyenesen használható. A TestFlight tesztverziók időben korlátozottak. A későbbi fizetős szolgáltatások külön feltételekhez kötöttek.</p></article><article><h3>9. Kötelező felelősség</h3><p>A felelősségkorlátozás nem vonatkozik szándékos vagy súlyosan gondatlan károkozásra, életet, testi épséget vagy egészséget érintő károkra, illetve más, jogszabály alapján nem korlátozható felelősségre.</p></article>
+      </section>
+
+      <section id="contact-hu" class="contact">
+        <h2>Kapcsolat és támogatás</h2>
+        <p>Kertmegi Sándor-László</p>
+        <p>Schiefersteinstraße 16, 55606 Kellenbach, Germany</p>
+        <a href="mailto:couriertrack.support@gmail.com">couriertrack.support@gmail.com</a>
+      </section>
+    </main>
+    
+
+    <main class="language" id="lang-ro" lang="ro">
+      <section class="hero">
+        <span class="status">iOS · Testare beta</span>
+        <h1>Ziua ta de lucru. Cifrele tale.</h1>
+        <p>Urmărește livrările, timpul de lucru, veniturile și cheltuielile într-un singur loc.</p>
+      </section>
+
+      <div class="features">
+        <div class="tile"><span>📦</span>Livrări</div>
+        <div class="tile"><span>📊</span>Statistici</div>
+        <div class="tile"><span>💶</span>Venituri și cheltuieli</div>
+        <div class="tile"><span>⛽</span>Gestionarea vehiculelor</div>
+      </div>
+
+      <nav class="links">
+        <a href="#privacy-ro">Politica de confidențialitate →</a>
+        <a href="#terms-ro">Termeni de utilizare →</a>
+        <a href="#contact-ro">Contact și asistență →</a>
+      </nav>
+
+      <section id="privacy-ro" class="legal">
+        <h2>Politica de confidențialitate</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Scopul aplicației</h3><p>CourierTrack permite evidența zilelor de lucru, veniturilor, cheltuielilor și utilizării vehiculelor de către curieri.</p></article><article><h3>2. Date stocate</h3><p>Aplicația poate stoca zile de lucru, numărul coletelor și opririlor, timpul de lucru, date financiare, alimentări, kilometraj, întreținere, date despre vehicul și setări.</p></article><article><h3>3. Stocarea datelor</h3><p>Versiunea beta offline actuală stochează datele local. CourierTrack nu le transmite către servere proprii. Copiile de siguranță ale sistemului de operare pot avea reguli separate.</p></article><article><h3>4. Ștergerea datelor</h3><p>Utilizatorul poate șterge datele de lucru sau toate datele aplicației din setări. Dezinstalarea poate duce la pierderea datelor.</p></article><article><h3>5. Securitatea datelor</h3><p>Utilizatorul trebuie să își protejeze dispozitivul. Se recomandă blocarea ecranului și efectuarea regulată a copiilor de siguranță.</p></article><article><h3>6. Întrebări privind confidențialitatea</h3><p>Pentru întrebări și solicitări privind datele personale, dezvoltatorul poate fi contactat la adresa de e-mail de mai jos.</p></article><article><h3>7. Operatorul de date</h3><p>Operatorul este Kertmegi Sándor-László, dezvoltator independent al CourierTrack. Contact la adresa de e-mail de mai jos.</p></article><article><h3>8. Perioada de stocare</h3><p>Datele locale rămân pe dispozitiv până la ștergerea lor de către utilizator. Feedbackul testerilor gestionat de dezvoltator este păstrat, în principiu, timp de 90 de zile, cu excepția cazurilor în care păstrarea mai îndelungată este justificată legal sau din alte motive demonstrabile.</p></article><article><h3>9. TestFlight și contact</h3><p>Prin Apple TestFlight, dezvoltatorul poate primi date despre testeri, informații de diagnosticare, rapoarte de erori și capturi de ecran. Mesajele și feedbackul sunt prelucrate pentru asistență și remedierea erorilor, în baza interesului legitim privind dezvoltarea și asistența sau, după caz, executarea contractului.</p></article><article><h3>10. Drepturile persoanelor vizate</h3><p>În condițiile legale aplicabile, utilizatorii au dreptul la acces, rectificare, ștergere, restricționare și portabilitate. Aceștia se pot opune prelucrării bazate pe interese legitime și pot depune o plângere la autoritatea competentă de supraveghere.</p></article><article><h3>11. Funcții viitoare</h3><p>Versiunea beta actuală nu utilizează conturi CourierTrack, stocare proprie în cloud, publicitate sau urmărire publicitară. Politica va fi actualizată înaintea introducerii unor noi prelucrări. Luarea la cunoștință nu reprezintă consimțământ pentru prelucrări viitoare.</p></article><article><h3>12. Securitatea datelor locale</h3><p>Stocarea locală nu oferă criptare suplimentară la nivelul aplicației. Protecția depinde și de setările de securitate ale dispozitivului.</p></article>
+        <article>
+          <h3>Confidențialitatea site-ului</h3>
+          <p>Site-ul este găzduit prin GitHub Pages. GitHub poate prelucra date tehnice de acces, inclusiv adrese IP, pentru găzduire și securitate. Site-ul nu utilizează propriile instrumente de analiză, trackere publicitare sau cookie-uri.</p>
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+            GitHub Privacy Statement
+          </a>
+        </article>
+      </section>
+
+      <section id="terms-ro" class="legal">
+        <h2>Termeni de utilizare</h2>
+        <p class="version">1.1 · 2026-11-26</p>
+        <article><h3>1. Utilizarea aplicației</h3><p>CourierTrack este o aplicație pentru evidența activității și a datelor financiare.</p></article><article><h3>2. Versiune beta</h3><p>Aplicația este în dezvoltare. Pot apărea erori, disfuncționalități, funcții incomplete și pierderi de date.</p></article><article><h3>3. Precizia calculelor</h3><p>Aplicația poate conține erori de calcul, de procesare și erori tehnice. Veniturile, cheltuielile, timpul de lucru, consumul și statisticile au caracter informativ. Exactitatea lor nu este garantată.</p></article><article><h3>4. Responsabilitatea utilizatorului</h3><p>Utilizatorul trebuie să verifice datele introduse și rezultatele. Aplicația nu înlocuiește contabilitatea oficială, calculul salarial sau consultanța fiscală.</p></article><article><h3>5. Limitarea răspunderii</h3><p>Răspunderea pentru prejudiciile cauzate de calcule incorecte, pierderi de date sau disfuncționalități este limitată în măsura permisă de lege. Răspunderea legală obligatorie și drepturile consumatorilor nu sunt afectate.</p></article><article><h3>6. Copii de siguranță</h3><p>Se recomandă evidențe separate și copii de siguranță ale datelor importante. Aplicația nu trebuie utilizată ca unic loc de stocare a datelor financiare importante.</p></article><article><h3>7. Actualizări</h3><p>Funcțiile aplicației se pot modifica în timpul dezvoltării. Informațiile juridice vor fi actualizate când este necesar.</p></article><article><h3>8. Testare gratuită</h3><p>Versiunea beta actuală este gratuită. Versiunile TestFlight sunt limitate în timp. Serviciile viitoare contra cost vor avea condiții separate.</p></article><article><h3>9. Răspundere obligatorie</h3><p>Limitarea răspunderii nu se aplică intenției, neglijenței grave, prejudiciilor privind viața, integritatea corporală sau sănătatea și altor forme de răspundere care nu pot fi limitate legal.</p></article>
+      </section>
+
+      <section id="contact-ro" class="contact">
+        <h2>Contact și asistență</h2>
+        <p>Kertmegi Sándor-László</p>
+        <p>Schiefersteinstraße 16, 55606 Kellenbach, Germany</p>
+        <a href="mailto:couriertrack.support@gmail.com">couriertrack.support@gmail.com</a>
+      </section>
+    </main>
+    
+
+<footer>© 2026 CourierTrack · All rights reserved.</footer>
+
+<script>
+const supported = ['en', 'de', 'hu', 'ro'];
+
+function setLanguage(lang, scroll = true) {
+  if (!supported.includes(lang)) lang = 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.language').forEach(el => {
+    el.classList.toggle('active', el.id === 'lang-' + lang);
+  });
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    const active = el.dataset.lang === lang;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
+  if (scroll) {
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+}
+
+const browserLanguage = navigator.language.split('-')[0];
+const hashLanguage = location.hash.split('-').pop();
+
+setLanguage(
+  supported.includes(hashLanguage) ? hashLanguage : browserLanguage,
+  false
+);
+</script>
+</body>
+</html>
